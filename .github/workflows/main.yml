@@ -13,7 +13,10 @@ jobs:
       - name: Unzip project
         run: |
           unzip -o gpl_tools.zip -d project
-          ls -R project | head -n 100
+          echo "=== ISI PROJECT ==="
+          find project -maxdepth 4 -type d | head -n 50
+          echo "=== CARI GRADLEW ==="
+          find project -name "gradlew" | head -n 20
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -21,9 +24,10 @@ jobs:
           distribution: 'temurin'
       - name: Build APK
         run: |
-          cd project
-          PROJ=$(find . -maxdepth 3 -name "gradlew" | head -n 1 | xargs dirname)
-          echo "Found gradle in $PROJ"
+          GRADLEW=$(find project -name "gradlew" | head -n 1)
+          echo "Gradlew found at: $GRADLEW"
+          PROJ=$(dirname "$GRADLEW")
+          echo "Building in: $PROJ"
           cd "$PROJ"
           chmod +x gradlew
           ./gradlew assembleDebug
