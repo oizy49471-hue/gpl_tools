@@ -27,15 +27,16 @@ jobs:
           cp -r tmp/gpl_tools/. gpl_tools_app/
           rm -rf tmp
           cd gpl_tools_app
-          python3 -c "
+          python3 << 'PY'
           import pathlib
           p = pathlib.Path('lib/screens/home.dart')
           t = p.read_text()
-          t = t.replace(\"1 - s['ramFree'] / s['ramTotal']\", \"(1 - s['ramFree'] / s['ramTotal']).toDouble()\")
-          t = t.replace(\"1 - s['storFree'] / s['storTotal']\", \"(1 - s['storFree'] / s['storTotal']).toDouble()\")
+          t = t.replace("1 - s['ramFree'] / s['ramTotal']", "(1 - s['ramFree'] / s['ramTotal']).toDouble()")
+          t = t.replace("1 - s['storFree'] / s['storTotal']", "(1 - s['storFree'] / s['storTotal']).toDouble()")
           p.write_text(t)
-          print('patched home.dart')
-          "
+          print('patched!')
+          print([l for l in t.splitlines() if 'ramFree' in l and 'stat' in l])
+          PY
           flutter pub get
           flutter build apk --release
       - name: Upload APK
