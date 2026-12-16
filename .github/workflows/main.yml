@@ -27,9 +27,11 @@ jobs:
           cp -r tmp/gpl_tools/. gpl_tools_app/
           rm -rf tmp
           cd gpl_tools_app
-          sed -i "s|1 - s\['ramFree'\] / s\['ramTotal'\]|(1 - s['ramFree'] / s['ramTotal']).toDouble()|g" lib/screens/home.dart
-          sed -i "s|1 - s\['storFree'\] / s\['storTotal'\]|(1 - s['storFree'] / s['storTotal']).toDouble()|g" lib/screens/home.dart
-          grep -n "toDouble" lib/screens/home.dart
+          sed -i "95s/1 -/(1 -/" lib/screens/home.dart
+          sed -i "95s/],/).toDouble(),/" lib/screens/home.dart
+          sed -i "96s/1 -/(1 -/" lib/screens/home.dart
+          sed -i "96s/],/).toDouble(),/" lib/screens/home.dart
+          sed -n "95,96p" lib/screens/home.dart
           flutter pub get
           flutter build apk --release
       - name: Upload APK
